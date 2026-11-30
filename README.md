@@ -1,166 +1,139 @@
-# 🧠 Brain Tumor Detection using Deep Learning
+# 🧠 Brain Tumor Detection using ResNet50
 
-An educational Brain MRI Image Classification project using **Custom CNN, ResNet50, TensorFlow, FastAPI and Streamlit**.
+### MRI Brain Image Classification using Deep Learning
 
-## 📌 Project Overview
+## 🚀 Live Demo
 
-This project uses deep learning to classify brain MRI images into two categories:
+**Try the application here:**
+
+👉 [Click Here – Brain Tumor Detection Live App](https://lahari-brain-tumor-final.streamlit.app/)
+
+## 🔗 Project Links
+
+- 🌐 **Live Application:** [Brain Tumor Detection](https://lahari-brain-tumor-final.streamlit.app/)
+- 💻 **GitHub Repository:** [View Source Code](https://github.com/laharibathala/Brain_Tumor_Detection)
+- ⚡ **FastAPI Backend:** [API Documentation](https://brain-tumor-api-lahari.onrender.com/docs)
+
+## 📌 About the Project
+
+This project uses Deep Learning and the ResNet50 architecture to classify brain MRI images into two categories:
 
 - Tumor
 - No Tumor
 
-The application allows users to upload MRI images and view the model's predicted class and confidence score through an interactive web interface.
-
-## ✨ Features
-
-- MRI image upload and preview
-- Brain MRI binary classification
-- ResNet50 transfer learning
-- Custom CNN model comparison
-- Prediction confidence display
-- Prediction history
-- Model performance visualization
-- FastAPI backend
-- Streamlit frontend
-- Elegant purple and pink UI
+Users can upload MRI images and receive an AI-generated prediction with a confidence score.
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Programming |
-| TensorFlow / Keras | Deep Learning |
-| ResNet50 | Transfer Learning |
-| CNN | Image Classification |
-| NumPy | Numerical Processing |
-| Pandas | Data Analysis |
-| Scikit-learn | Model Evaluation |
-| FastAPI | Backend API |
-| Streamlit | Frontend |
-| Plotly | Visualization |
+- Python
+- TensorFlow & Keras
+- ResNet50
+- ONNX Runtime
+- FastAPI
+- Streamlit
+- NumPy
+- Pillow
+- Git & GitHub
+- Render
+- Streamlit Community Cloud
+
+## ✨ Features
+
+- 📤 MRI Image Upload
+- 🖼️ MRI Image Preview
+- 🔍 AI Image Classification
+- 📊 Prediction Confidence Score
+- ⚡ ONNX Runtime Inference
+- 🔗 FastAPI Integration
+- 🌐 Live Web Application
+
+## 🏗️ Project Architecture
+
+```text
+User
+  |
+  v
+Streamlit Frontend
+  |
+  v
+FastAPI Backend
+  |
+  v
+ONNX Runtime
+  |
+  v
+ResNet50 Model
+  |
+  v
+Prediction + Confidence
+  |
+  v
+Streamlit Result Display
+```
 
 ## 📊 Model Performance
 
-Evaluation results on the project's test dataset:
+| Metric | Score |
+|---|---:|
+| Accuracy | 98.46% |
+| Precision | 98.14% |
+| Recall | 98.79% |
+| F1-Score | 98.46% |
 
-| Metric | Custom CNN | ResNet50 |
-|---|---:|---:|
-| Accuracy | 86.67% | 98.46% |
-| Precision | 84.51% | 98.14% |
-| Recall | 89.74% | 98.79% |
-| F1 Score | 87.04% | 98.46% |
+*Results are from the project's test dataset and do not establish clinical accuracy.*
 
-ResNet50 was selected as the application model based on these evaluation results.
+## 🚀 How to Run
 
-## 📁 Project Structure
-
-```text
-Brain_Tumor_Detection/
-│
-├── backend/
-│   ├── main.py
-│   └── predictor.py
-│
-├── frontend/
-│   └── app.py
-│
-├── ml/
-│   ├── inspect_dataset.py
-│   ├── check_images.py
-│   ├── data_preprocessing.py
-│   ├── train_cnn.py
-│   ├── evaluate.py
-│   ├── train_resnet50.py
-│   └── evaluate_resnet50.py
-│
-├── models/
-│   ├── best_cnn_model.keras
-│   ├── final_cnn_model.keras
-│   ├── best_resnet50_model.keras
-│   └── final_resnet50_model.keras
-│
-├── dataset/
-├── outputs/
-├── sample_images/
-├── requirements.txt
-└── README.md
-```
-
-## 🚀 How to Run the Project
-
-### 1. Clone the repository
+**Clone the repository:**
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Brain_Tumor_Detection
+git clone https://github.com/laharibathala/Brain_Tumor_Detection.git
 ```
 
-### 2. Create virtual environment
-
-```bash
-python -m venv myenv
-```
-
-### 3. Activate environment on Windows
-
-```bash
-myenv\Scripts\activate
-```
-
-### 4. Install dependencies
+**Install dependencies:**
 
 ```bash
 pip install -r requirements.txt
+pip install -r frontend/requirements.txt
 ```
 
-### 5. Start FastAPI backend
+**Run Backend:**
 
 ```bash
 cd backend
-python -m uvicorn main:app --host 127.0.0.1 --port 8001
+uvicorn main:app --reload --port 8001
 ```
 
-### 6. Start Streamlit frontend
-
-Open another terminal:
+**Run Frontend** (from the project root, in another terminal):
 
 ```bash
-cd Brain_Tumor_Detection
-myenv\Scripts\activate
-python -m streamlit run frontend/app.py
+streamlit run frontend/app.py
 ```
 
-### 7. Open application
+## 💡 Key Learning Outcomes
 
-```text
-http://localhost:8501
-```
+- Deep Learning and Transfer Learning
+- ResNet50 Model Implementation
+- MRI Image Classification
+- ONNX Model Conversion and Inference
+- REST API Development using FastAPI
+- Streamlit Application Development
+- Cloud Deployment and API Integration
 
-## 🧪 Sample Predictions
+## ⚠️ Medical Disclaimer
 
-| MRI Image Class | Example Model Output |
-|---|---|
-| Tumor | TUMOR |
-| No Tumor | NO TUMOR |
+This project is developed for educational and demonstration purposes only. It is not a clinically validated diagnostic system and must not be used for medical decisions. Always consult a qualified medical professional.
 
-## 🎯 Learning Outcomes
-
-- Image preprocessing
-- CNN model development
-- Transfer learning with ResNet50
-- Model evaluation
-- Building REST APIs
-- Integrating ML models with web applications
-- Creating interactive dashboards
-
-## ⚠️ Disclaimer
-
-This project is developed for educational and demonstration purposes only. It is not a clinically validated diagnostic system. Model predictions must not be used to make medical decisions. Always consult a qualified medical professional for MRI interpretation.
-
-## 👩‍💻 Author
+## 👩‍💻 Developer
 
 **Lahari Bathala**
 
 B.Tech Graduate | Aspiring Data Scientist
 
-Skills: Python | Machine Learning | Deep Learning | NLP | SQL | Data Analysis
+**Skills:** Python | SQL | Machine Learning | Deep Learning | NLP | Data Analysis
+
+---
+
+⭐ Thank you for visiting my project!
+
+**Developed using Python, Deep Learning and AI.**
