@@ -1,40 +1,40 @@
 
-import tensorflow as tf
+import onnxruntime as ort
 import numpy as np
-
 from PIL import Image
 from pathlib import Path
 
-from tensorflow.keras.applications.resnet50 import preprocess_input
-
-
-# Get main project folder
 BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_PATH = BASE_DIR / "models" / "brain_tumor_resnet50.onnx"
 
-# Correct model path
-MODEL_PATH = BASE_DIR / "models" / "best_resnet50_model.keras"
+print("Loading ONNX model...")
 
-print("Loading ResNet50 model...")
-print("Model path:", MODEL_PATH)
+session = ort.InferenceSession(
+    str(MODEL_PATH),
+    providers=["CPUExecutionProvider"]
+)
 
-model = tf.keras.models.load_model(MODEL_PATH)
+input_name = session.get_inputs()[0].name
 
-print("ResNet50 model loaded successfully!")
-
-CLASS_NAMES = ["no tumor", "tumor"]
-
+print("ONNX model loaded successfully!")
 
 def predict_mri(image):
-
     image = image.convert("RGB")
     image = image.resize((224, 224))
 
     image_array = np.array(image, dtype=np.float32)
     image_array = np.expand_dims(image_array, axis=0)
 
-    image_array = preprocess_input(image_array)
+    # ResNet50 Caffe preprocessing
+    image_array = image_array[..., ::-1]
+    image_array[..., 0] -= 103.939
+    image_array[..., 1] -= 116.779
+    image_array[..., 2] -= 123.68
 
-    prediction = model.predict(image_array, verbose=0)[0][0]
+    prediction = session.run(
+        None,
+        {input_name: image_array}
+    )[0][0][0]
 
     if prediction >= 0.5:
         predicted_class = "tumor"
