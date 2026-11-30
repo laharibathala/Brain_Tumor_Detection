@@ -1,0 +1,12 @@
+tensorflow
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+streamlit
+fastapi
+uvicorn
+python-multipart
+pillow
+requests
